@@ -1,0 +1,286 @@
+| ID  | Nom  | Matricule  | Téléphone | Montant | Type paiement | Mode paiement |
+| --- | ---- | ---------- | --------- | ------: | ------------- | ------------- |
+| ... | Jean | ULT2026001 | 68546449  |  150000 | Tranche 1     | Banque        |
+/* =========================================================
+   CONFIGURATION
+========================================================= */
+
+
+/*
+    NOM EXACT DE LA FEUILLE
+*/
+
+const NOM_FEUILLE =
+    "Feuille 2";
+
+
+/* =========================================================
+   GET
+========================================================= */
+
+function doGet(e) {
+
+    return ContentService
+
+        .createTextOutput(
+            JSON.stringify({
+                success: true,
+                message:
+                    "API Google Sheets opérationnelle."
+            })
+        )
+
+        .setMimeType(
+            ContentService.MimeType.JSON
+        );
+
+}
+
+
+/* =========================================================
+   POST
+========================================================= */
+
+function doPost(e) {
+
+    try {
+
+        /*
+            Vérifier les données reçues.
+        */
+
+        if (
+            !e ||
+            !e.postData ||
+            !e.postData.contents
+        ) {
+
+            return jsonResponse({
+
+                success: false,
+
+                message:
+                    "Aucune donnée reçue."
+
+            });
+
+        }
+
+
+        /*
+            Transformer le JSON
+            envoyé par JavaScript.
+        */
+
+        const data =
+            JSON.parse(
+                e.postData.contents
+            );
+
+
+        /*
+            Vérifier l'action.
+        */
+
+        if (
+            data.action !==
+            "ajouterPaiement"
+        ) {
+
+            return jsonResponse({
+
+                success: false,
+
+                message:
+                    "Action inconnue."
+
+            });
+
+        }
+
+
+        /*
+            Récupérer le paiement.
+        */
+
+        const paiement =
+            data.paiement;
+
+
+        if (!paiement) {
+
+            return jsonResponse({
+
+                success: false,
+
+                message:
+                    "Données de paiement manquantes."
+
+            });
+
+        }
+
+
+        /*
+            Récupérer la feuille
+            Feuille 2.
+        */
+
+        const spreadsheet =
+            SpreadsheetApp
+                .getActiveSpreadsheet();
+
+
+        let feuille =
+            spreadsheet.getSheetByName(
+                NOM_FEUILLE
+            );
+
+
+        /*
+            Si Feuille 2 n'existe pas,
+            on la crée automatiquement.
+        */
+
+        if (!feuille) {
+
+            feuille =
+                spreadsheet.insertSheet(
+                    NOM_FEUILLE
+                );
+
+        }
+
+
+        /*
+            Créer les en-têtes
+            si la feuille est vide.
+        */
+
+        if (
+            feuille.getLastRow() === 0
+        ) {
+
+            feuille.appendRow([
+
+                "ID",
+
+                "Nom",
+
+                "Matricule",
+
+                "Téléphone",
+
+                "Email",
+
+                "Montant",
+
+                "Type paiement",
+
+                "Mode paiement",
+
+                "Bordereau",
+
+                "Date paiement",
+
+                "Observation",
+
+                "Date enregistrement"
+
+            ]);
+
+        }
+
+
+        /*
+            Ajouter le paiement.
+        */
+
+        feuille.appendRow([
+
+            paiement.id || "",
+
+            paiement.nom || "",
+
+            paiement.matricule || "",
+
+            paiement.telephone || "",
+
+            paiement.email || "",
+
+            paiement.montant || 0,
+
+            paiement.typePaiement || "",
+
+            paiement.modePaiement || "",
+
+            paiement.bordereau || "",
+
+            paiement.datePaiement || "",
+
+            paiement.observation || "",
+
+            paiement.dateEnregistrement || ""
+
+        ]);
+
+
+        /*
+            Retourner une réponse positive.
+        */
+
+        return jsonResponse({
+
+            success: true,
+
+            message:
+                "Paiement enregistré avec succès.",
+
+            id:
+                paiement.id
+
+        });
+
+
+    } catch (error) {
+
+        /*
+            En cas d'erreur.
+        */
+
+        console.error(
+            error
+        );
+
+
+        return jsonResponse({
+
+            success: false,
+
+            message:
+                error.message
+
+        });
+
+    }
+
+}
+
+
+/* =========================================================
+   REPONSE JSON
+========================================================= */
+
+function jsonResponse(data) {
+
+    return ContentService
+
+        .createTextOutput(
+            JSON.stringify(data)
+        )
+
+        .setMimeType(
+            ContentService.MimeType.JSON
+        );
+
+}

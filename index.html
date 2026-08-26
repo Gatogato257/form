@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Application de gestion des paiements">
+
+    <title>Gestion des paiements</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <div>
+                <h1>Gestion des paiements</h1>
+
+                <p>
+                    Enregistrement local et synchronisation Google Sheets
+                </p>
+            </div>
+
+            <button id="btnWhatsApp"
+                    class="btn whatsapp-btn">
+
+                💬 WhatsApp
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTENU PRINCIPAL
+    ====================================================== -->
+
+    <main class="container">
+
+
+        <!-- =================================================
+             METEO
+        ================================================== -->
+
+        <section class="weather-section">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>🌦️ Météo actuelle</h2>
+
+                    <p>
+                        La météo de votre position actuelle
+                    </p>
+                </div>
+
+                <button id="btnWeather"
+                        class="btn weather-btn">
+
+                    📍 Actualiser la météo
+
+                </button>
+
+            </div>
+
+
+            <div id="weatherStatus"
+                 class="weather-status">
+
+                Cliquez sur "Actualiser la météo"
+                pour obtenir votre position.
+
+            </div>
+
+
+            <div id="weatherCard"
+                 class="weather-card hidden">
+
+                <div class="weather-main">
+
+                    <div id="weatherIcon"
+                         class="weather-icon">
+
+                        🌤️
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="weatherDescription">
+                            --
+                        </h3>
+
+                        <div class="temperature">
+
+                            <span id="temperature">
+                                --
+                            </span>
+
+                            °C
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="weather-details">
+
+                    <div class="weather-item">
+
+                        <span>💧 Humidité</span>
+
+                        <strong id="humidity">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="weather-item">
+
+                        <span>💨 Vent</span>
+
+                        <strong id="wind">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="weather-item">
+
+                        <span>📍 Position</span>
+
+                        <strong id="location">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FORMULAIRE PAIEMENT
+        ================================================== -->
+
+        <section class="form-section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>💳 Nouveau paiement</h2>
+
+                    <p>
+                        Remplissez les informations du paiement
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="paymentForm">
+
+
+                <!-- NOM -->
+
+                <div class="form-group">
+
+                    <label for="nom">
+                        Nom complet *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        placeholder="Ex : Jean Irakoze"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MATRICULE -->
+
+                <div class="form-group">
+
+                    <label for="matricule">
+                        Matricule
+                    </label>
+
+                    <input
+                        type="text"
+                        id="matricule"
+                        name="matricule"
+                        placeholder="Ex : ULT20260001"
+                    >
+
+                </div>
+
+
+                <!-- TELEPHONE -->
+
+                <div class="form-group">
+
+                    <label for="telephone">
+                        Téléphone *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        placeholder="Ex : 68546449"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Ex : exemple@gmail.com"
+                    >
+
+                </div>
+
+
+                <!-- MONTANT -->
+
+                <div class="form-group">
+
+                    <label for="montant">
+                        Montant *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="montant"
+                        name="montant"
+                        min="0"
+                        step="0.01"
+                        placeholder="Ex : 150000"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TYPE PAIEMENT -->
+
+                <div class="form-group">
+
+                    <label for="typePaiement">
+                        Type de paiement *
+                    </label>
+
+                    <select
+                        id="typePaiement"
+                        name="typePaiement"
+                        required
+                    >
+
+                        <option value="">
+                            -- Sélectionner --
+                        </option>
+
+                        <option value="Inscription">
+                            Inscription
+                        </option>
+
+                        <option value="Tranche 1">
+                            Tranche 1
+                        </option>
+
+                        <option value="Tranche 2">
+                            Tranche 2
+                        </option>
+
+                        <option value="Tranche 3">
+                            Tranche 3
+                        </option>
+
+                        <option value="Tranche 4">
+                            Tranche 4
+                        </option>
+
+                        <option value="Pénalité">
+                            Pénalité
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- MODE PAIEMENT -->
+
+                <div class="form-group">
+
+                    <label for="modePaiement">
+                        Mode de paiement *
+                    </label>
+
+                    <select
+                        id="modePaiement"
+                        name="modePaiement"
+                        required
+                    >
+
+                        <option value="">
+                            -- Sélectionner --
+                        </option>
+
+                        <option value="Espèces">
+                            Espèces
+                        </option>
+
+                        <option value="Banque">
+                            Banque
+                        </option>
+
+                        <option value="Mobile Money">
+                            Mobile Money
+                        </option>
+
+                        <option value="Lumicash">
+                            Lumicash
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BORDEREAU -->
+
+                <div class="form-group">
+
+                    <label for="bordereau">
+                        Numéro de bordereau
+                    </label>
+
+                    <input
+                        type="text"
+                        id="bordereau"
+                        name="bordereau"
+                        placeholder="Ex : BRD-2026-001"
+                    >
+
+                </div>
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="datePaiement">
+                        Date du paiement *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="datePaiement"
+                        name="datePaiement"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- OBSERVATION -->
+
+                <div class="form-group full-width">
+
+                    <label for="observation">
+                        Observation
+                    </label>
+
+                    <textarea
+                        id="observation"
+                        name="observation"
+                        rows="4"
+                        placeholder="Ajouter une observation..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BOUTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        id="btnSave"
+                        class="btn primary-btn"
+                    >
+
+                        💾 Enregistrer le paiement
+
+                    </button>
+
+
+                    <button
+                        type="reset"
+                        id="btnReset"
+                        class="btn secondary-btn"
+                    >
+
+                        🔄 Réinitialiser
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+            <!-- MESSAGE -->
+
+            <div id="message"
+                 class="message hidden">
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             TABLEAU DES PAIEMENTS
+        ================================================== -->
+
+        <section class="payments-section">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h2>📋 Paiements enregistrés</h2>
+
+                    <p>
+                        Données enregistrées sur cet appareil
+                    </p>
+
+                </div>
+
+                <button
+                    id="btnClear"
+                    class="btn danger-btn"
+                >
+
+                    🗑️ Tout supprimer
+
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Nom</th>
+
+                            <th>Matricule</th>
+
+                            <th>Téléphone</th>
+
+                            <th>Montant</th>
+
+                            <th>Type</th>
+
+                            <th>Mode</th>
+
+                            <th>Date</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="paymentTableBody">
+
+                        <!-- JavaScript ajoute les lignes ici -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div id="emptyMessage"
+                 class="empty-message">
+
+                Aucun paiement enregistré.
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 - Gestion des paiements
+        </p>
+
+        <p>
+            Données locales + Google Sheets
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
